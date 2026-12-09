@@ -1,0 +1,14 @@
+{
+  "title": "Log in to the practice site",
+  "steps": [
+    {"type": "setViewport", "width": 1280, "height": 720, "deviceScaleFactor": 1, "isMobile": false, "hasTouch": false, "isLandscape": false},
+    {"type": "navigate", "url": "https://the-internet.herokuapp.com/login",
+     "assertedEvents": [{"type": "navigation", "url": "https://the-internet.herokuapp.com/login", "title": "The Internet"}]},
+    {"type": "click", "target": "main", "selectors": [["aria/Username"], ["#username"], ["xpath///*[@id=\"username\"]"]], "offsetX": 60, "offsetY": 12},
+    {"type": "change", "target": "main", "selectors": [["aria/Username"], ["#username"]], "value": "tomsmith"},
+    {"type": "change", "target": "main", "selectors": [["aria/Password"], ["#password"]], "value": "SuperSecretPassword!"},
+    {"type": "click", "target": "main", "selectors": [["aria/ Login[role=\"button\"]"], ["#login > button"], ["xpath///*[@id=\"login\"]/button"]], "offsetX": 30, "offsetY": 14,
+     "assertedEvents": [{"type": "navigation", "url": "https://the-internet.herokuapp.com/secure", "title": "The Internet"}]},
+    {"type": "waitForElement", "target": "main", "selectors": [["#flash"]]}
+  ]
+}

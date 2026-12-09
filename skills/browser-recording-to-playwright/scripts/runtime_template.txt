@@ -1,0 +1,163 @@
+"""Playwright script generated from the Chrome recording __TITLE__.
+
+Run:   python3 THIS_FILE.py            (add --headed to watch it)
+If Playwright is missing, the script offers to install it (or pass --install).
+
+Before relying on it: check steps marked FRAGILE and add a final check of what
+the flow must achieve.
+"""
+import os
+import re
+import subprocess
+import sys
+import venv
+from contextlib import contextmanager
+from pathlib import Path
+
+TOTAL_STEPS = __TOTAL__
+REQUIRED_ENV = __REQUIRED_ENV__  # sensitive values, never stored in this file
+VIEWPORT = __VIEWPORT__
+LOCAL_ENV = Path(__file__).resolve().parent / ".venv-playwright"
+INSTALL_HELP = "  pip install playwright\n  playwright install chromium"
+
+
+# ---------- setup: find or install Playwright (asks first) ----------
+
+def local_python() -> Path:
+    return LOCAL_ENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
+def restart_with(python: Path) -> None:
+    os.execv(str(python), [str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+
+def agreed_to_install(what: str) -> bool:
+    if "--install" in sys.argv:
+        return True
+    if not sys.stdin.isatty():
+        return False
+    answer = input(f"{what} Install it now? About 150 MB will be downloaded. [Y/n] ").strip().lower()
+    return answer in ("", "y", "yes", "s", "sim")
+
+
+def install_playwright() -> Path:
+    """pip install into this Python; if the system forbids it (PEP 668), use a local venv."""
+    print("Installing Playwright...", flush=True)
+    done = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "playwright"],
+                          capture_output=True, text=True)
+    if done.returncode == 0:
+        return Path(sys.executable)
+    print(f"Using a private Python environment in {LOCAL_ENV.name}/ (this Python does not allow installs)", flush=True)
+    venv.create(LOCAL_ENV, with_pip=True)
+    subprocess.run([str(local_python()), "-m", "pip", "install", "--quiet", "playwright"], check=True)
+    return local_python()
+
+
+def install_browser(python: Path) -> None:
+    print("Installing the Chromium browser for Playwright...", flush=True)
+    subprocess.run([str(python), "-m", "playwright", "install", "chromium"], check=True)
+
+
+def ensure_playwright() -> None:
+    try:
+        import playwright  # noqa: F401
+        return
+    except ImportError:
+        pass
+    if local_python().exists() and Path(sys.executable).resolve() != local_python().resolve():
+        restart_with(local_python())  # installed earlier in the private environment
+    if not agreed_to_install("Playwright is not installed."):
+        sys.exit(f"Playwright is not installed. Run again with --install, or install it yourself:\n{INSTALL_HELP}")
+    python = install_playwright()
+    install_browser(python)
+    restart_with(python)
+
+
+if __name__ == "__main__":
+    ensure_playwright()
+
+from playwright.sync_api import Error as PlaywrightError  # noqa: E402
+from playwright.sync_api import Frame, Locator, Page, expect, sync_playwright  # noqa: E402
+
+
+# ---------- helpers ----------
+
+class StepFailed(Exception):
+    pass
+
+
+@contextmanager
+def step(number: int, description: str):
+    """Print progress, and say which recorded step failed."""
+    try:
+        yield
+    except Exception as exc:
+        print(f"  ✗ {number}/{TOTAL_STEPS} {description}", flush=True)
+        cause = str(exc).strip().splitlines()[0] if str(exc).strip() else type(exc).__name__
+        raise StepFailed(
+            f"Step {number}/{TOTAL_STEPS} failed: {description}\n"
+            f"  Cause: {cause}\n"
+            f"  Tip: in this file, find 'with step({number},' and try the '# alt:' selectors there."
+        ) from exc
+    print(f"  ✓ {number}/{TOTAL_STEPS} {description}", flush=True)
+
+
+def check_env() -> None:
+    missing = [name for name in REQUIRED_ENV if name not in os.environ]
+    if missing:
+        lines = "\n".join(f"  export {name}='...'" for name in missing)
+        sys.exit(f"Set these environment variables first (sensitive values are not stored here):\n{lines}")
+
+
+def secret(name: str) -> str:
+    return os.environ[name]
+
+
+def fill_field(locator: Locator, value: str) -> None:
+    """<select> gets select_option, everything else fill."""
+    if locator.evaluate("el => el.tagName") == "SELECT":
+        locator.select_option(value)
+    else:
+        locator.fill(value)
+
+
+def frame_at(page: Page, path: list[int]) -> Frame:
+    """Child frame by index path, as recorded (e.g. [1, 0])."""
+    frame = page.main_frame
+    for index in path:
+        frame = frame.child_frames[index]
+    return frame
+
+
+def launch(p, headed: bool):
+    try:
+        return p.chromium.launch(headless=not headed, slow_mo=250 if headed else 0)
+    except PlaywrightError as exc:
+        if "Executable doesn't exist" not in str(exc):
+            if "missing dependencies" in str(exc).lower() or "host system" in str(exc).lower():
+                sys.exit("Chromium needs system libraries. Run once (needs admin rights):\n"
+                         "  python3 -m playwright install-deps chromium")
+            raise
+        if not agreed_to_install("The Chromium browser for Playwright is not installed."):
+            sys.exit(f"Chromium is missing. Run again with --install, or:\n  {sys.executable} -m playwright install chromium")
+        install_browser(Path(sys.executable))
+        return p.chromium.launch(headless=not headed, slow_mo=250 if headed else 0)
+
+
+# __RUN__
+
+
+if __name__ == "__main__":
+    check_env()
+    headed = "--headed" in sys.argv or os.environ.get("HEADED") == "1"
+    with sync_playwright() as p:
+        browser = launch(p, headed)
+        context = browser.new_context(viewport=VIEWPORT)
+        try:
+            run(context.new_page())
+            print(f"✓ Done: {TOTAL_STEPS} steps", flush=True)
+        except StepFailed as failure:
+            sys.exit(str(failure))
+        finally:
+            context.close()
+            browser.close()
