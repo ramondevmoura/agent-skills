@@ -1,0 +1,5 @@
+Identificador URL;Nome;Categorias;Nome da variação 1;Valor da variação 1;Preço;Preço promocional;Estoque;SKU;Exibir na loja;Descrição;Marca
+vestido-floral;Vestido Floral;Moda > Feminino, Verão;Tamanho;P;1.290,00;990,00;2;VES-P;SIM;<p>Vestido leve</p>;Atelier
+vestido-floral;Vestido Floral;Moda > Feminino, Verão;Tamanho;M;1.290,00;990,00;-;VES-M;SIM;<p>Vestido leve</p>;Atelier
+bolsa;Bolsa Couro;Acessórios;;;450,00;0,00;0;BOL-1;SIM;Couro;
+oculto;Produto Oculto;Outros;;;10,00;;5;OCU-1;NÃO;;

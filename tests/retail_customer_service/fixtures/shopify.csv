@@ -1,0 +1,7 @@
+URL handle,Title,Description,Vendor,Product category,Type,Tags,Published on online store,Status,SKU,Option1 name,Option1 value,Option2 name,Option2 value,Price,Compare-at price,Inventory quantity,Product image URL
+camiseta-basica,Camiseta Básica,<p>Algodão <b>100%</b></p>,Marca X,Apparel > Shirts,Camisetas,,true,active,CAM-P,Tamanho,P,Cor,Preta,79.90,99.90,5,https://example.com/1.jpg
+camiseta-basica,,,,,,,,,CAM-M,,M,,Preta,79.90,99.90,0,
+camiseta-basica,,,,,,,,,,,,,,,,,https://example.com/2.jpg
+caneca,Caneca,Cerâmica,,Home,Cozinha,,true,active,CAN-1,Title,Default Title,,,35.00,,12,
+rascunho,Produto Rascunho,,,,,,true,draft,RAS-1,Title,Default Title,,,10.00,,1,
+antigo,Produto Antigo,,,,,,true,archived,ANT-1,Title,Default Title,,,20.00,,0,
