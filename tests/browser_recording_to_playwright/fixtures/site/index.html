@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Login</title></head><body>
+<h1>Portal</h1>
+<form id="f">
+  <div><label for="email">Email</label><input id="email" type="email"></div>
+  <div><input type="password" aria-label="Password"></div>
+  <div><select id="country"><option value="US">United States</option><option value="BR">Brazil</option></select></div>
+  <button id="go" class="btn-x9f3k2" type="submit">Sign in</button>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const country = document.getElementById('country').value;
+  location.href = 'done.html?email=' + encodeURIComponent(email) + '&country=' + country;
+});
+</script></body></html>

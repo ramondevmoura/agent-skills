@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Done</title></head><body>
+<p id="welcome"></p>
+<button onclick="window.open('help.html')">Open help</button>
+<iframe src="frame.html" width="300" height="80"></iframe>
+<div id="ember1234" onclick="this.textContent='ember clicked'">Details</div>
+<script>
+const p = new URLSearchParams(location.search);
+document.getElementById('welcome').textContent = 'Welcome ' + p.get('email') + ' from ' + p.get('country');
+</script></body></html>

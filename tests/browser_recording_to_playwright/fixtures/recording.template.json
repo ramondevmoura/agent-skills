@@ -1,0 +1,24 @@
+{
+  "title": "Sign in and open help",
+  "steps": [
+    {"type": "setViewport", "width": 1280, "height": 720, "deviceScaleFactor": 1, "isMobile": false, "hasTouch": false, "isLandscape": false},
+    {"type": "navigate", "url": "{{BASE}}/index.html", "assertedEvents": [{"type": "navigation", "url": "{{BASE}}/index.html", "title": "Login"}]},
+    {"type": "click", "target": "main", "selectors": [["aria/Email"], ["#email"], ["xpath///*[@id=\"email\"]"]], "offsetX": 40, "offsetY": 8},
+    {"type": "keyDown", "target": "main", "key": "Control"},
+    {"type": "keyDown", "target": "main", "key": "a"},
+    {"type": "keyUp", "target": "main", "key": "a"},
+    {"type": "keyUp", "target": "main", "key": "Control"},
+    {"type": "change", "target": "main", "selectors": [["aria/Email"], ["#email"]], "value": "ana@example.com"},
+    {"type": "change", "target": "main", "selectors": [["aria/Password"], ["form > div:nth-child(2) > input"], ["xpath//html/body/form/div[2]/input"]], "value": "hunter2"},
+    {"type": "change", "target": "main", "selectors": [["#country"], ["xpath///*[@id=\"country\"]"]], "value": "BR"},
+    {"type": "click", "target": "main", "selectors": [["aria/Sign in[role=\"button\"]"], ["button.btn-x9f3k2"], ["xpath///*[@id=\"go\"]"]], "offsetX": 20, "offsetY": 10,
+     "assertedEvents": [{"type": "navigation", "url": "{{BASE}}/done.html?email=ana%40example.com&country=BR", "title": "Done"}]},
+    {"type": "waitForElement", "target": "main", "selectors": [["text/Welcome ana@example.com from BR"]]},
+    {"type": "click", "target": "main", "frame": [0], "selectors": [["[data-testid=\"frame-btn\"]"], ["xpath//html/body/button"]], "offsetX": 5, "offsetY": 5},
+    {"type": "click", "target": "main", "selectors": [["aria/Open help[role=\"button\"]"]], "offsetX": 5, "offsetY": 5},
+    {"type": "waitForElement", "target": "{{BASE}}/help.html", "selectors": [["aria/Help center[role=\"heading\"]"]]},
+    {"type": "click", "target": "{{BASE}}/help.html", "selectors": [["aria/Close[role=\"button\"]"]], "offsetX": 5, "offsetY": 5},
+    {"type": "click", "target": "main", "selectors": [["#ember1234"], ["xpath//html/body/div"]], "offsetX": 5, "offsetY": 5},
+    {"type": "emulateNetworkConditions", "target": "main", "download": 1000, "upload": 1000, "latency": 100}
+  ]
+}
