@@ -1,0 +1,4 @@
+id,customer_email,customer_phone,date,status,total,payment_method,tracking_code,estimated_delivery,notes
+1001,ana@example.com,(11) 91111-2222,2026-11-20,delivered,1290.00,credit_6x,BR123456789,2026-11-25,
+1002,bruno@example.com,(11) 93333-4444,2026-12-01,shipped,690.00,pix,BR987654321,2026-12-05,
+1003,carla@example.com,(11) 95555-6666,2026-12-03,cancelled,3490.00,credit_10x,,,Cancelled by the customer before shipping

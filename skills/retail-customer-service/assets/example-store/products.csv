@@ -1,0 +1,10 @@
+id,name,category,price,stock,status,description,specs
+1,Urbana Leve 7V,Urbana,1290.00,6,active,"Bicicleta urbana aro 700 com 7 marchas, quadro de alumínio","{""aro"": ""700"", ""marchas"": 7, ""quadro"": ""alumínio""}"
+2,Urbana Dobrável Mini,Urbana,1890.00,2,active,"Dobrável aro 20, cabe no porta-malas","{""aro"": ""20"", ""peso_kg"": 12.5}"
+3,Trilha 29 Pro,Mountain Bike,3490.00,3,active,"MTB aro 29, suspensão dianteira com trava, 12 marchas","{""aro"": ""29"", ""marchas"": 12}"
+4,Trilha 29 Sport,Mountain Bike,2390.00,0,active,"MTB aro 29 de entrada, 21 marchas","{""aro"": ""29"", ""marchas"": 21}"
+5,Estrada Carbon R,Speed,8990.00,1,active,"Speed com quadro de carbono e grupo 2x11","{""quadro"": ""carbono""}"
+6,Estrada Alu 16V,Speed,4290.00,4,active,"Speed de alumínio para iniciantes, 2x8","{""quadro"": ""alumínio""}"
+7,Kids Aro 16,Infantil,690.00,10,active,"Infantil aro 16 com rodinhas removíveis","{""idade"": ""4 a 7 anos""}"
+8,Kids Aro 20 Aventura,Infantil,990.00,0,coming_soon,"Infantil aro 20 com 6 marchas, chega no próximo mês",""
+9,Cargo Familiar,Urbana,5490.00,0,discontinued,"Bicicleta cargo para duas crianças",""
